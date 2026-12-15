@@ -1,0 +1,28 @@
+{
+  "name": "saket207-profile",
+  "version": "1.0.0",
+  "description": "<p align=\"center\">   <img src=\"https://capsule-render.vercel.app/api?type=venom&height=220&color=0:0f172a,50:312e81,100:6d28d9&text=SAKET%20KUMAR&fontColor=ffffff&fontSize=48&fontAlignY=50&desc=FULL-STACK%20%E2%80%A2%20AI%20%E2%80%A2%20BLOCKCHAIN%20DEVELOPER&descAlignY=70&descSize=15\" width=\"100%\" /> </p>",
+  "scripts": {
+    "fetch": "node profile/fetch.mjs",
+    "render": "node profile/render.mjs",
+    "build": "node profile/fetch.mjs && node profile/render.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Saket207/Saket207.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Saket207/Saket207/issues"
+  },
+  "homepage": "https://github.com/Saket207/Saket207#readme",
+  "dependencies": {
+    "sharp": "0.35.6",
+    "simple-icons": "16.41.0",
+    "subset-font": "2.10.0"
+  },
+  "type": "module",
+  "private": true
+}

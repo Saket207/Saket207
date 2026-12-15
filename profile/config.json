@@ -1,0 +1,428 @@
+{
+  "username": "Saket207",
+  "names": [
+    "SAKET",
+    "FITRATT"
+  ],
+  "fullName": "Saket Kumar",
+  "role": "Full-stack + AI engineer building intelligent, secure, useful products",
+  "location": "Bengaluru, India",
+  "theme": "red",
+  "about": [
+    {
+      "msg": "shipping madebysaket.xyz, a comic-book portfolio with a 3D city",
+      "when": "this week"
+    },
+    {
+      "msg": "sponsorship lead at AWS Cloud Club, DSCE",
+      "when": "ongoing"
+    },
+    {
+      "msg": "SEO growth intern at Zelosify: 10+ SaaS blogs optimised",
+      "when": "Oct 2026"
+    },
+    {
+      "msg": "patent published: LogicLab Pro, Indian Patent Office",
+      "when": "Apr 2026"
+    },
+    {
+      "msg": "init: B.E. CSE (Internet & Cyber Security) at DSCE, CGPA 9.45",
+      "when": "2024"
+    }
+  ],
+  "stack": [
+    "Python",
+    "TypeScript",
+    "JavaScript",
+    "C++",
+    "React",
+    "Next.js",
+    "Node.js",
+    "FastAPI",
+    "PyTorch",
+    "LangChain",
+    "Solidity",
+    "Ethereum",
+    "Supabase",
+    "PostgreSQL",
+    "Docker",
+    "Flutter"
+  ],
+  "releases": [
+    {
+      "tag": "v2026.1-bioforge",
+      "title": "1st prize, BIOFORGE Hackathon 2026",
+      "note": "Dept. of Biotechnology x AssistHealth, won with NeuroSense"
+    },
+    {
+      "tag": "v2026.0-patent",
+      "title": "Patent published, No. 202641035966",
+      "note": "Indian Patent Office: LogicLab Pro's real-time Boolean synthesis"
+    },
+    {
+      "tag": "v150-leetcode",
+      "title": "150+ LeetCode problems solved",
+      "note": "steady DSA practice, one commit at a time"
+    }
+  ],
+  "projects": [
+    {
+      "name": "NeuroSense",
+      "repo": "Saket207/NeuroSense",
+      "desc": "AI early screening for Alzheimer's and dementia from a person's voice, in 8 Indian languages.",
+      "lang": "TypeScript",
+      "tags": [
+        "PyTorch",
+        "PennyLane",
+        "FastAPI"
+      ],
+      "hl": "22 speech biomarkers · 8 languages · 8-qubit hybrid model"
+    },
+    {
+      "name": "Nirnaya.ai",
+      "repo": "Saket207/nirnaya-ai",
+      "desc": "Predicts employee attrition with XGBoost, explains each prediction with SHAP, and answers HR-policy questions with cited sources.",
+      "lang": "Python",
+      "tags": [
+        "XGBoost",
+        "SHAP",
+        "RAG"
+      ],
+      "hl": "~84% attrition accuracy · SHAP per employee · cited RAG answers"
+    },
+    {
+      "name": "InsureChain",
+      "repo": "Saket207/InsureChain",
+      "desc": "Parametric crop insurance on Ethereum: satellite data and Chainlink oracles trigger payouts to farmers automatically.",
+      "lang": "Solidity",
+      "tags": [
+        "Chainlink",
+        "Hardhat",
+        "Flask"
+      ],
+      "hl": "Chainlink oracles · NASA/NDVI data · XGBoost district risk"
+    },
+    {
+      "name": "LogicLab Pro",
+      "repo": "Saket207/LogicLab-Pro-",
+      "desc": "A patented logic-gate simulator with a teacher dashboard and auto-graded challenges.",
+      "lang": "JavaScript",
+      "tags": [
+        "React",
+        "Firebase",
+        "Patent"
+      ],
+      "hl": "Patent No. 202641035966 · real-time Boolean synthesis"
+    },
+    {
+      "name": "Prapti-AI",
+      "repo": "Saket207/prapti-ai",
+      "desc": "Campus lost-and-found that matches items with CLIP, with privacy blur and safe handovers.",
+      "lang": "Python",
+      "tags": [
+        "CLIP",
+        "pgvector",
+        "Next.js"
+      ],
+      "hl": "CLIP image + text embeddings · pgvector search"
+    },
+    {
+      "name": "AURA",
+      "repo": "Saket207/Aura",
+      "desc": "AI onboarding that compares a resume with the job, finds real skill gaps and builds a roadmap.",
+      "lang": "Python",
+      "tags": [
+        "spaCy",
+        "Flask",
+        "React"
+      ],
+      "hl": "skill-gap analysis · radar, Gantt and heatmap PDF reports"
+    },
+    {
+      "name": "URONEXA",
+      "repo": "Saket207/UronexaFinal",
+      "desc": "Reads 10 biomarkers from a urine test-strip photo and anchors the results on-chain.",
+      "lang": "Python",
+      "tags": [
+        "OpenCV",
+        "Solidity",
+        "IPFS"
+      ],
+      "hl": "10 biomarkers from one photo · Ethereum + IPFS anchoring"
+    },
+    {
+      "name": "TrustLedger",
+      "repo": "Saket207/TrustLedger",
+      "desc": "Verifies certificates by their SHA-256 fingerprint on Sepolia, so forgeries fail instantly.",
+      "lang": "Solidity",
+      "tags": [
+        "Hardhat",
+        "Ethers.js",
+        "React"
+      ],
+      "hl": "SHA-256 fingerprints · on-chain verification on Sepolia"
+    },
+    {
+      "name": "Chain of Custody",
+      "repo": "Saket207/chain-of-custody",
+      "desc": "An immutable audit log where every handler signs each scan, so tampering is caught.",
+      "lang": "JavaScript",
+      "tags": [
+        "EIP-712",
+        "Solidity",
+        "Node.js"
+      ],
+      "hl": "EIP-712 signed scans · tamper alerts"
+    },
+    {
+      "name": "HemaTrust",
+      "repo": "Saket207/HemaTrustTest1",
+      "desc": "Catches mislabelled blood samples by comparing a report with the patient's own history.",
+      "lang": "Python",
+      "tags": [
+        "FastAPI",
+        "Streamlit"
+      ],
+      "hl": "patient-history fingerprint · flags impossible jumps"
+    },
+    {
+      "name": "Quest for TeamID",
+      "repo": "Saket207/quest-for-teamid",
+      "desc": "A gamified team-registration platform for DSCE's PhestoMatrix maths fest.",
+      "lang": "JavaScript",
+      "tags": [
+        "React",
+        "Framer Motion"
+      ],
+      "hl": "unique Team IDs · real-time chat · EmailJS + reCAPTCHA"
+    },
+    {
+      "name": "GrainLoop",
+      "repo": "Saket207/GrainLoop",
+      "desc": "A direct farmer-to-customer marketplace, so middlemen don't take the farmer's profit.",
+      "lang": "JavaScript",
+      "tags": [
+        "Marketplace",
+        "AgriTech"
+      ],
+      "hl": "farmer listings · direct orders · prequel to InsureChain"
+    }
+  ],
+  "featured": 4,
+  "links": [
+    {
+      "label": "Portfolio",
+      "url": "https://madebysaket.xyz",
+      "icon": "globe",
+      "sub": "madebysaket.xyz"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/saketkumar207/",
+      "icon": "linkedin",
+      "sub": "saketkumar207"
+    },
+    {
+      "label": "LeetCode",
+      "url": "https://leetcode.com/u/72lKa8ABIZ/",
+      "icon": "leetcode",
+      "sub": "150+ solved"
+    },
+    {
+      "label": "Email",
+      "url": "mailto:saketk207@gmail.com",
+      "icon": "mail",
+      "sub": "saketk207@gmail.com"
+    }
+  ],
+  "resume": "https://madebysaket.xyz/resume/Saket_Kumar_Resume.pdf",
+  "faceGrid": 60,
+  "summary": "3rd-year CSE student at DSCE specialising in full-stack development, AI/ML and blockchain. First-prize hackathon winner and patent-published inventor. I've built AI healthcare and HR platforms, dApps and an EdTech tool, and I help run campus tech clubs.",
+  "facts": [
+    {
+      "v": "9.45",
+      "k": "CGPA"
+    },
+    {
+      "v": "12",
+      "k": "projects shipped"
+    },
+    {
+      "v": "1",
+      "k": "patent published"
+    },
+    {
+      "v": "150+",
+      "k": "LeetCode solved"
+    },
+    {
+      "v": "3",
+      "k": "campus clubs"
+    }
+  ],
+  "experience": [
+    {
+      "company": "Zelosify",
+      "role": "SEO Growth Optimizer Intern",
+      "when": "Sep 2026 – Oct 2026",
+      "where": "Remote",
+      "points": [
+        "Optimised 10+ high-intent blogs with metadata, semantic headings and keyword targeting for SaaS procurement niches.",
+        "Ran directory-submission campaigns and automailer drip workflows for scalable outbound lead generation.",
+        "Grew organic brand presence on LinkedIn, X and Reddit with platform-native content and community engagement."
+      ]
+    }
+  ],
+  "education": {
+    "school": "Dayananda Sagar College of Engineering",
+    "place": "Bengaluru",
+    "degree": "B.E. CSE (Internet & Cyber Security)",
+    "when": "2024 – present",
+    "cgpa": 9.45,
+    "core": [
+      "DSA",
+      "OOP",
+      "DBMS",
+      "Operating Systems",
+      "Computer Networks",
+      "Cloud Computing"
+    ],
+    "earlier": [
+      {
+        "school": "SKP Vidya Vihar",
+        "what": "Class XII, CBSE",
+        "when": "2023"
+      },
+      {
+        "school": "St. Teresa School",
+        "what": "Class X, ICSE",
+        "when": "2021"
+      }
+    ]
+  },
+  "community": [
+    {
+      "club": "AWS Cloud Club, DSCE",
+      "role": "Sponsorship Lead",
+      "note": "Sponsorship outreach for AWS workshops, hackathons and campus events."
+    },
+    {
+      "club": "Numerano, Maths Dept. Club",
+      "role": "Organising Member",
+      "note": "Runs technical events; built Quest for TeamID for PhestoMatrix."
+    },
+    {
+      "club": "Biobridge, Biotech Club",
+      "role": "Technical Member",
+      "note": "Bridges technology and biotechnology with web tools."
+    }
+  ],
+  "skills": [
+    {
+      "g": "Languages",
+      "items": [
+        "C",
+        "C++",
+        "Python",
+        "Java",
+        "JavaScript",
+        "TypeScript",
+        "Solidity",
+        "SQL"
+      ]
+    },
+    {
+      "g": "AI / ML & GenAI",
+      "items": [
+        "PyTorch",
+        "LangChain",
+        "LangGraph",
+        "RAG",
+        "XGBoost",
+        "SHAP",
+        "spaCy",
+        "OpenCV",
+        "Whisper",
+        "PennyLane"
+      ]
+    },
+    {
+      "g": "Frontend & Mobile",
+      "items": [
+        "React.js",
+        "Next.js",
+        "Tailwind CSS",
+        "Framer Motion",
+        "Flutter"
+      ]
+    },
+    {
+      "g": "Backend",
+      "items": [
+        "Node.js",
+        "Express.js",
+        "FastAPI",
+        "Flask",
+        "REST APIs",
+        "GraphQL",
+        "WebSockets",
+        "JWT",
+        "OAuth 2.0"
+      ]
+    },
+    {
+      "g": "Blockchain & Web3",
+      "items": [
+        "Ethereum",
+        "Sepolia",
+        "Aptos",
+        "Move",
+        "Web3.js",
+        "Ethers.js",
+        "EIP-712",
+        "Smart Contracts",
+        "Hardhat",
+        "Chainlink",
+        "IPFS"
+      ]
+    },
+    {
+      "g": "Databases",
+      "items": [
+        "PostgreSQL",
+        "MongoDB",
+        "Redis",
+        "Firebase",
+        "Supabase",
+        "ChromaDB",
+        "Prisma"
+      ]
+    },
+    {
+      "g": "DevOps & Tools",
+      "items": [
+        "Docker",
+        "Kubernetes",
+        "GitHub Actions",
+        "Vercel",
+        "Render",
+        "Git",
+        "Jest",
+        "Postman",
+        "MetaMask"
+      ]
+    },
+    {
+      "g": "Core CS",
+      "items": [
+        "DSA",
+        "OOP",
+        "DBMS",
+        "Operating Systems",
+        "Computer Networks",
+        "Cloud Computing"
+      ]
+    }
+  ],
+  "tagline": "B.E. CSE @ DSCE  ·  CGPA 9.45  ·  open to internships and hackathon teams"
+}
