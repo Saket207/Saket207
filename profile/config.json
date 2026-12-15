@@ -455,16 +455,14 @@
     "sort": "updated",
     "exclude": [
       "Saket207",
+      "Portfolio",
+      "saket-portfolio",
       "RAKSHAK",
       "Crowd_Chain",
-      "Crowd-Chain",
-      "Soroban String Storage",
+      "smart-contract-storage",
       "Soroban-String-Storage",
-      "soroban",
       "DDCOLogicgate",
-      "notebook2",
-      "old-portfolio",
-      "portfolio-old"
+      "notebook2"
     ],
     "_help": "Any new public repo with a description gets a card automatically. Add a repo name here to hide it."
   }
