@@ -275,11 +275,11 @@ export function streak(t, data) {
   body = `${months}${body}
 <rect x="930" y="84" width="2" height="${7 * P + 90}" fill="${t.border}"/>
 ${stat(120, info.total.toLocaleString("en-US"), "contributions", `${fmtY(cal[0].date)} – ${fmtY(cal[cal.length - 1].date)}`, false, 0)}
-${stat(190, `${c.len} days`, "current streak", cd(c), false, 1)}
-${stat(260, `${b.len} days`, "longest streak", cd(b), true, 2)}
+${stat(190, `${c.len} day${c.len === 1 ? "" : "s"}`, "current streak", cd(c), false, 1)}
+${stat(260, `${b.len} day${b.len === 1 ? "" : "s"}`, "longest streak", cd(b), true, 2)}
 <rect x="${GX}" y="${GY + 7 * P + 14}" width="12" height="12" rx="3" fill="${t.hi}"/><text x="${GX + 20}" y="${GY + 7 * P + 25}" font-size="13" class="sub">longest streak, lighting up one day at a time</text>`;
   return shell(t, W, H, { label: "streak", cmd: "git log --since='1 year ago'", css, sample: data.sample,
-    alt: `${info.total} contributions in the last year. Current streak ${c.len} days, longest streak ${b.len} days.` }, body);
+    alt: `${info.total} contributions in the last year. Current streak ${c.len} day${c.len === 1 ? "" : "s"}, longest streak ${b.len} day${b.len === 1 ? "" : "s"}.` }, body);
 }
 
 // ───────────────────────── 7. Releases (achievements) ─────────────────────────

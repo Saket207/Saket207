@@ -424,5 +424,13 @@
       ]
     }
   ],
-  "tagline": "B.E. CSE @ DSCE  ·  CGPA 9.45  ·  open to internships and hackathon teams"
+  "tagline": "B.E. CSE @ DSCE  ·  CGPA 9.45  ·  open to internships and hackathon teams",
+  "ignoreLanguages": [
+    "Makefile",
+    "Dockerfile",
+    "Procfile",
+    "Batchfile",
+    "PowerShell",
+    "Shell"
+  ]
 }

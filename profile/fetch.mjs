@@ -37,7 +37,9 @@ do {
 const cc = user.contributionsCollection;
 const calendar = cc.contributionCalendar.weeks.flatMap((w) => w.contributionDays).map((d) => ({ date: d.date, count: d.contributionCount }));
 const langs = {};
+const ignore = new Set(cfg.ignoreLanguages || []);
 for (const r of repos) for (const e of r.languages.edges) {
+  if (ignore.has(e.node.name)) continue;
   langs[e.node.name] ??= { name: e.node.name, size: 0, color: e.node.color };
   langs[e.node.name].size += e.size;
 }
