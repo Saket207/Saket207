@@ -24,7 +24,8 @@ const q = `query($login:String!,$cursor:String){ user(login:$login){
     contributionCalendar{ totalContributions weeks{ contributionDays{ date contributionCount } } } }
   repositories(first:100, after:$cursor, ownerAffiliations:OWNER, isFork:false){ totalCount
     pageInfo{hasNextPage endCursor}
-    nodes{ nameWithOwner stargazerCount primaryLanguage{name color}
+    nodes{ name nameWithOwner description pushedAt isArchived url stargazerCount primaryLanguage{name color}
+      repositoryTopics(first:5){ nodes{ topic{ name } } }
       languages(first:10, orderBy:{field:SIZE, direction:DESC}){ edges{ size node{name color} } } } } } }`;
 
 let cursor = null, user, repos = [];
@@ -59,8 +60,13 @@ const data = {
     followers: user.followers.totalCount,
   },
   languages: top,
-  repos: Object.fromEntries(repos.map((r) => [r.nameWithOwner, { lang: r.primaryLanguage?.name, color: r.primaryLanguage?.color, stars: r.stargazerCount }])),
+  repos: Object.fromEntries(repos.map((r) => [r.nameWithOwner, {
+    name: r.name, desc: r.description, pushedAt: r.pushedAt, archived: r.isArchived,
+    topics: r.repositoryTopics.nodes.map((n) => n.topic.name),
+    lang: r.primaryLanguage?.name, color: r.primaryLanguage?.color, stars: r.stargazerCount,
+  }])),
 };
 await mkdir(here("data/"), { recursive: true });
 await writeFile(here("data/github.json"), JSON.stringify(data, null, 2));
 console.log(`fetched ${calendar.length} days, ${repos.length} repos`);
+console.log("public repos:\n" + repos.map((r) => `  ${r.nameWithOwner}  ${r.pushedAt}  ${r.description ? "described" : "NO DESCRIPTION"}`).join("\n"));

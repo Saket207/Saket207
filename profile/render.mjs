@@ -1,5 +1,5 @@
 // Draws every card twice (light + dark) into profile/cards/ and writes README.md.
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir, readdir, unlink } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { THEMES } from "./lib/theme.mjs";
 import { embedFonts } from "./lib/font.mjs";
@@ -12,6 +12,33 @@ const dataPath = here("data/github.json");
 const data = existsSync(dataPath) ? JSON.parse(await readFile(dataPath, "utf8")) : sampleData();
 const face = await faceGrid(here("avatar.png").pathname, cfg.faceGrid || 40);
 await mkdir(here("cards/"), { recursive: true });
+
+// ─── Projects: curated ones from config, plus any new public repo picked up automatically ───
+const norm = (x) => String(x).toLowerCase().replace(/[^a-z0-9]/g, "");
+const auto = cfg.autoProjects || {};
+const lc = (x) => String(x).toLowerCase();
+const known = new Set(cfg.projects.map((p) => lc(p.repo)));
+const excluded = new Set((auto.exclude || []).map(norm));
+const prettify = (n) => n.replace(/[-_]+/g, " ").replace(/\s+$/, "").replace(/\b([a-z])/g, (m) => m.toUpperCase());
+const month = (iso) => new Date(iso).toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
+const added = [];
+if (auto.enabled && !data.sample) {
+  for (const [full, r] of Object.entries(data.repos || {})) {
+    if (known.has(lc(full)) || r.archived || !r.desc) continue;
+    if (excluded.has(norm(r.name)) || excluded.has(norm(full))) continue;
+    added.push({
+      name: prettify(r.name), repo: full, desc: r.desc, lang: r.lang || "Code",
+      tags: (r.topics || []).slice(0, 3), hl: `new · last updated ${month(r.pushedAt)}`, auto: true,
+    });
+  }
+}
+cfg.projects = [...cfg.projects, ...added];
+if (auto.sort === "updated" && !data.sample) {
+  const ts = (p) => Date.parse(data.repos?.[p.repo]?.pushedAt || Object.entries(data.repos || {}).find(([k]) => lc(k) === lc(p.repo))?.[1]?.pushedAt || 0) || 0;
+  cfg.projects.sort((a, b) => ts(b) - ts(a));
+}
+for (const f of cfg.facts || []) if (f.v === "auto:projects") f.v = String(cfg.projects.length);
+if (added.length) console.log("auto-added projects: " + added.map((p) => p.repo).join(", "));
 
 const cards = {
   header: (t, m) => C.header(t, m, cfg, face),
@@ -33,12 +60,16 @@ cfg.projects.forEach((p, i) => (cards[`project-${i + 1}`] = (t) => C.project(t, 
 cfg.links.forEach((l, i) => (cards[`link-${i + 1}`] = (t) => C.link(t, l, i)));
 
 const theme = THEMES[cfg.theme] || THEMES.teal;
+const written = new Set();
 for (const [name, fn] of Object.entries(cards)) {
   for (const mode of ["dark", "light"]) {
     const svg = await embedFonts(fn(theme[mode], mode));
     await writeFile(here(`cards/${name}-${mode}.svg`), svg);
+    written.add(`${name}-${mode}.svg`);
   }
 }
+// remove cards left over from projects or links that no longer exist
+for (const f of await readdir(here("cards/"))) if (f.endsWith(".svg") && !written.has(f)) await unlink(here(`cards/${f}`));
 
 // ─── README ───
 const pic = (name, alt, width) =>

@@ -332,9 +332,10 @@ export function projectsHead(t, cfg) {
 }
 export function project(t, p, i, data) {
   const W = 630, H = 250, R = rng(i * 97 + 13);
-  const lang = data.repos?.[p.repo]?.lang || p.lang;
-  const lc = data.repos?.[p.repo]?.color || t.sq[3];
-  const stars = data.repos?.[p.repo]?.stars;
+  const info = Object.entries(data.repos || {}).find(([k]) => k.toLowerCase() === p.repo.toLowerCase())?.[1] || {};
+  const lang = info.lang || p.lang;
+  const lc = info.color || t.sq[3];
+  const stars = info.stars;
   let motif = "";
   for (let k = 0; k < 15; k++) {
     const x = W - 118 + (k % 5) * 16, y = 30 + Math.floor(k / 5) * 16;

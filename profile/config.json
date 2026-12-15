@@ -244,7 +244,7 @@
       "k": "CGPA"
     },
     {
-      "v": "12",
+      "v": "auto:projects",
       "k": "projects shipped"
     },
     {
@@ -449,5 +449,23 @@
     "releases": "https://madebysaket.xyz/achievements",
     "projects-head": "https://madebysaket.xyz/#projects",
     "footer": "https://madebysaket.xyz/#contact"
+  },
+  "autoProjects": {
+    "enabled": true,
+    "sort": "updated",
+    "exclude": [
+      "Saket207",
+      "RAKSHAK",
+      "Crowd_Chain",
+      "Crowd-Chain",
+      "Soroban String Storage",
+      "Soroban-String-Storage",
+      "soroban",
+      "DDCOLogicgate",
+      "notebook2",
+      "old-portfolio",
+      "portfolio-old"
+    ],
+    "_help": "Any new public repo with a description gets a card automatically. Add a repo name here to hide it."
   }
 }
