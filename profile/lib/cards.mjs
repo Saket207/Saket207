@@ -41,9 +41,25 @@ text{font-family:JBM,ui-monospace,SFMono-Regular,Menlo,monospace;fill:${t.text}}
 .dr{animation:dr ${T}s cubic-bezier(.3,1.5,.5,1) infinite both}
 @keyframes dr{0%{transform:translateY(-70px);opacity:0}5%,88%{transform:none;opacity:1}94%,100%{transform:translateY(-70px);opacity:0}}
 .blink{animation:blink 1s steps(1) infinite} @keyframes blink{50%{opacity:0}}
+.dn{animation:dn ${T}s cubic-bezier(.2,1.3,.4,1) infinite both}
+@keyframes dn{0%{opacity:0;transform:translateY(-26px)}5%,88%{opacity:1;transform:none}94%,100%{opacity:0;transform:translateY(10px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}`;
 
 const D = (ms) => ` style="animation-delay:${Math.round(ms)}ms"`;
+
+// A "walking hover": the highlight visits each item in turn, as if a cursor moved down the card.
+// Returns css plus a function giving, for item k, the highlight's delay attribute.
+function walk(name, n, slot = 1.4) {
+  const dur = n * slot, f = 100 / n;
+  const css = `.${name}{opacity:0;animation:${name} ${dur}s ease-in-out infinite both}
+@keyframes ${name}{0%{opacity:0}${r1(f * 0.12)}%,${r1(f * 0.88)}%{opacity:1}${r1(f)}%,100%{opacity:0}}
+.${name}n{animation:${name}n ${dur}s ease-in-out infinite both}
+@keyframes ${name}n{0%{transform:none}${r1(f * 0.12)}%,${r1(f * 0.88)}%{transform:translateX(8px)}${r1(f)}%,100%{transform:none}}
+.${name}u{animation:${name}u ${dur}s cubic-bezier(.3,1.4,.5,1) infinite both}
+@keyframes ${name}u{0%{transform:none}${r1(f * 0.15)}%,${r1(f * 0.85)}%{transform:translateY(-7px)}${r1(f)}%,100%{transform:none}}`;
+  const at = (k) => ` style="animation-delay:${r1(2.2 + k * slot)}s"`;
+  return { css, at };
+}
 
 function shell(t, w, h, { label, cmd = "", extra = "", css = "", sample = false, T = 12, alt = "" }, body) {
   const head = label
@@ -126,19 +142,26 @@ ${cfg.tagline ? `<text x="${NX}" y="${NY + gh + 112}" font-size="14" class="sub"
 // ───────────────────────── 2. About (git log --graph) ─────────────────────────
 export function about(t, cfg) {
   const rows = cfg.about, W = 1280, top = 92, gap = 46, H = top + gap * (rows.length - 1) + 60;
-  let body = `<line class="br" x1="62" y1="${top - 6}" x2="62" y2="${top + gap * (rows.length - 1) - 6}" stroke="${t.sq[2]}" stroke-width="3" pathLength="1" stroke-dasharray="1"/>`;
+  const len = gap * (rows.length - 1);
+  const wk = walk("hv", rows.length, 1.6);
+  let body = `<line class="br" x1="62" y1="${top - 6}" x2="62" y2="${top + len - 6}" stroke="${t.sq[2]}" stroke-width="3" pathLength="1" stroke-dasharray="1"/>
+<circle class="ride" cx="62" cy="${top - 6}" r="5" fill="${t.sq[4]}"/>`;
   rows.forEach((r, i) => {
     const y = top + i * gap, h = hash7(r.msg + r.when);
     const node = i === 0
       ? `<rect class="pulse" x="54" y="${y - 14}" width="16" height="16" rx="4" fill="none" stroke="${t.sq[3]}" stroke-width="2"/><rect x="54" y="${y - 14}" width="16" height="16" rx="4" fill="${t.bg}" stroke="${t.hi}" stroke-width="3"/>`
       : `<rect x="55" y="${y - 13}" width="14" height="14" rx="3" fill="${t.sq[3]}"/>`;
     const headTag = i === 0 ? `<tspan class="hi b">(HEAD -&gt; main) </tspan>` : "";
-    body += `<g class="fi"${D(200 + i * 260)}>${node}
-<text x="92" y="${y}" font-size="16"><tspan class="sub">${h}</tspan>  ${headTag}${esc(r.msg)}</text>
+    body += `<g class="dn"${D(200 + i * 260)}>
+<g class="hv"${wk.at(i)}><rect x="80" y="${y - 27}" width="${W - 104}" height="38" rx="8" fill="${mix(t.bg, t.sq[1], 0.45)}"/><rect x="80" y="${y - 27}" width="4" height="38" rx="2" fill="${t.sq[3]}"/></g>
+${node}
+<g class="hvn"${wk.at(i)}><text x="92" y="${y}" font-size="16"><tspan class="sub">${h}</tspan>  ${headTag}${esc(r.msg)}</text></g>
 <text x="${W - 40}" y="${y}" font-size="14" class="sub" text-anchor="end">${esc(r.when)}</text></g>`;
   });
   const css = `.br{animation:br 12s ease-out infinite both}@keyframes br{0%,2%{stroke-dashoffset:1}14%,88%{stroke-dashoffset:0}94%,100%{stroke-dashoffset:1}}
-.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2s ease-out infinite}@keyframes pulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.4);opacity:0}}`;
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2s ease-out infinite}@keyframes pulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.4);opacity:0}}
+.ride{opacity:0;animation:ride 3.2s cubic-bezier(.5,0,.5,1) 1.6s infinite}@keyframes ride{0%{opacity:0;transform:translateY(0)}10%{opacity:1}90%{opacity:1}100%{opacity:0;transform:translateY(${len}px)}}
+${wk.css}`;
   return shell(t, W, H, { label: "about", cmd: "git log --graph --oneline", css, alt: "About me as a git log: " + rows.map((r) => r.msg).join("; ") }, body);
 }
 
@@ -172,16 +195,18 @@ export function stack(t, cfg) {
   const x0 = (W - (cols * tw + (cols - 1) * g)) / 2, y0 = 74;
   const rowsN = Math.ceil(items.length / cols), H = y0 + rowsN * (th + g) + 22;
   const tile = mix(t.bg, t.sq[0], 0.7);
+  const wk = walk("hs", items.length, 0.75);
   let body = "";
   items.forEach((name, i) => {
     const x = x0 + (i % cols) * (tw + g), y = y0 + Math.floor(i / cols) * (th + g);
-    body += `<g class="fl"${D(150 + i * 90)}><rect x="${x}" y="${y}" width="${tw}" height="${th}" rx="12" fill="${tile}" stroke="${t.border}" stroke-width="2"/>
+    body += `<g class="fl"${D(150 + i * 90)}><g class="hsu"${wk.at(i)}><rect x="${x}" y="${y}" width="${tw}" height="${th}" rx="12" fill="${tile}" stroke="${t.border}" stroke-width="2"/>
+<rect class="hs"${wk.at(i)} x="${x}" y="${y}" width="${tw}" height="${th}" rx="12" fill="${mix(t.bg, t.sq[1], 0.35)}" stroke="${t.sq[3]}" stroke-width="2.5"/>
 ${iconSvg(t, name, x + tw / 2 - 20, y + 22, 40)}
-<text x="${x + tw / 2}" y="${y + 92}" font-size="14" class="b" text-anchor="middle">${esc(name)}</text></g>`;
+<text x="${x + tw / 2}" y="${y + 92}" font-size="14" class="b" text-anchor="middle">${esc(name)}</text></g></g>`;
   });
   body = `<defs><linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity="${lum(t.bg) < 0.3 ? 0.08 : 0.35}"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>` + body +
     `<rect class="shine" x="-300" y="${y0 - 10}" width="240" height="${rowsN * (th + g) + 10}" fill="url(#sh)"/>`;
-  const css = `.shine{animation:shine 12s ease-in-out infinite}@keyframes shine{0%,22%{transform:translateX(0)}40%,100%{transform:translateX(1900px)}}`;
+  const css = `.shine{animation:shine 12s ease-in-out infinite}@keyframes shine{0%,22%{transform:translateX(0)}40%,100%{transform:translateX(1900px)}}${wk.css}`;
   return shell(t, W, H, { css, label: "stack", cmd: `ls ~/stack | wc -l   ${items.length}`, alt: "Tech stack: " + items.join(", ") }, body);
 }
 
@@ -389,7 +414,7 @@ export function whoami(t, cfg) {
 
 // ───────────────────────── experience ─────────────────────────
 export function experience(t, cfg) {
-  const W = 1280;
+  const W = 1280, wx = walk("hx", Math.max(...cfg.experience.map((e) => e.points.length)), 1.8);
   let y = 92, body = "";
   cfg.experience.forEach((e, i) => {
     body += `<g class="fi"${D(150 + i * 300)}>
@@ -400,14 +425,14 @@ export function experience(t, cfg) {
     y += 52;
     e.points.forEach((p, k) => {
       const ls = wrap(p, 120);
-      body += `<g class="fi"${D(450 + k * 220)}><text x="66" y="${y}" font-size="15" class="sub">+</text>${ls.map((l, j) => `<text x="88" y="${y + j * 22}" font-size="15">${esc(l)}</text>`).join("")}</g>`;
+      body += `<g class="dn"${D(450 + k * 220)}><g class="hx"${wx.at(k)}><rect x="58" y="${y - 22}" width="${W - 90}" height="${ls.length * 22 + 12}" rx="8" fill="${mix(t.bg, t.sq[1], 0.45)}"/><rect x="58" y="${y - 22}" width="4" height="${ls.length * 22 + 12}" rx="2" fill="${t.sq[3]}"/></g><g class="hxn"${wx.at(k)}><text x="70" y="${y}" font-size="15" fill="${t.sq[3]}" style="fill:${t.sq[3]}">+</text>${ls.map((l, j) => `<text x="88" y="${y + j * 22}" font-size="15">${esc(l)}</text>`).join("")}</g></g>`;
       y += ls.length * 22 + 12;
     });
     y += 20;
   });
   body = `<line class="br" x1="47" y1="82" x2="47" y2="${y - 40}" stroke="${t.border}" stroke-width="2" pathLength="1" stroke-dasharray="1"/>` + body;
   const css = `.br{animation:br 12s ease-out infinite both}@keyframes br{0%,2%{stroke-dashoffset:1}14%,88%{stroke-dashoffset:0}94%,100%{stroke-dashoffset:1}}`;
-  return shell(t, W, y - 6, { label: "experience", cmd: "git show --stat HEAD~experience", css, alt: cfg.experience.map((e) => `${e.role} at ${e.company}, ${e.when}`).join("; ") }, body);
+  return shell(t, W, y - 6, { label: "experience", cmd: "git show --stat HEAD~experience", css: css + wx.css, alt: cfg.experience.map((e) => `${e.role} at ${e.company}, ${e.when}`).join("; ") }, body);
 }
 
 // ───────────────────────── education (half) ─────────────────────────
@@ -444,23 +469,24 @@ ${e.earlier.map((x, i) => `<g class="fi"${D(900 + i * 200)}><rect x="40" y="${32
 
 // ───────────────────────── community (half) ─────────────────────────
 export function community(t, cfg) {
-  const W = 630, H = 420;
+  const W = 630, H = 420, wc = walk("hc", cfg.community.length, 1.8);
   let body = "";
   cfg.community.forEach((c, i) => {
     const y = 96 + i * 104, ls = wrap(c.note, 62);
-    body += `<g class="fi"${D(150 + i * 260)}>
+    body += `<g class="dn"${D(150 + i * 260)}><g class="hcu"${wc.at(i)}>
 <rect x="40" y="${y - 22}" width="${W - 80}" height="88" rx="12" fill="${mix(t.bg, t.sq[0], 0.7)}" stroke="${t.border}" stroke-width="2"/>
+<rect class="hc"${wc.at(i)} x="40" y="${y - 22}" width="${W - 80}" height="88" rx="12" fill="${mix(t.bg, t.sq[1], 0.35)}" stroke="${t.sq[3]}" stroke-width="2.5"/>
 <rect x="56" y="${y - 8}" width="12" height="12" rx="3" fill="${t.sq[3]}"/>
 <text x="78" y="${y + 3}" font-size="15" class="b">${esc(c.club)}</text>
 <text x="${W - 56}" y="${y + 3}" font-size="12" class="hi b" text-anchor="end">${esc(c.role)}</text>
-${ls.map((l, j) => `<text x="78" y="${y + 26 + j * 18}" font-size="12.5" class="sub">${esc(l)}</text>`).join("")}</g>`;
+${ls.map((l, j) => `<text x="78" y="${y + 26 + j * 18}" font-size="12.5" class="sub">${esc(l)}</text>`).join("")}</g></g>`;
   });
-  return shell(t, W, H, { label: "community", cmd: "ls ~/clubs", alt: cfg.community.map((c) => `${c.role}, ${c.club}`).join("; ") }, body);
+  return shell(t, W, H, { css: wc.css, label: "community", cmd: "ls ~/clubs", alt: cfg.community.map((c) => `${c.role}, ${c.club}`).join("; ") }, body);
 }
 
 // ───────────────────────── skills (full list) ─────────────────────────
 export function skills(t, cfg) {
-  const W = 1280, X0 = 250, maxX = W - 40;
+  const W = 1280, X0 = 250, maxX = W - 40, wk = walk("hk", cfg.skills.length, 1.3);
   let y = 90, body = "";
   cfg.skills.forEach((g, i) => {
     let cx = X0, row = y, chips = "";
@@ -470,9 +496,9 @@ export function skills(t, cfg) {
       chips += `<rect x="${r1(cx)}" y="${row - 18}" width="${r1(w)}" height="26" rx="6" fill="${mix(t.bg, t.sq[0], 0.7)}" stroke="${t.border}" stroke-width="2"/><text x="${r1(cx + w / 2)}" y="${row}" font-size="12.5" text-anchor="middle">${esc(it)}</text>`;
       cx += w + 8;
     });
-    body += `<g class="fi"${D(120 + i * 140)}><rect x="40" y="${y - 13}" width="12" height="12" rx="3" fill="${t.sq[1 + (i % 4)]}"/>
+    body += `<g class="dn"${D(120 + i * 140)}><g class="hk"${wk.at(i)}><rect x="30" y="${y - 26}" width="${W - 56}" height="${row - y + 38}" rx="8" fill="${mix(t.bg, t.sq[1], 0.4)}"/><rect x="30" y="${y - 26}" width="4" height="${row - y + 38}" rx="2" fill="${t.sq[3]}"/></g><rect x="40" y="${y - 13}" width="12" height="12" rx="3" fill="${t.sq[1 + (i % 4)]}"/>
 <text x="62" y="${y}" font-size="14" class="b">${esc(g.g)}</text>${chips}</g>`;
     y = row + 44;
   });
-  return shell(t, W, y - 10, { label: "skills", cmd: "tree ~/skills -L 1", alt: cfg.skills.map((g) => `${g.g}: ${g.items.join(", ")}`).join(". ") }, body);
+  return shell(t, W, y - 10, { css: wk.css, label: "skills", cmd: "tree ~/skills -L 1", alt: cfg.skills.map((g) => `${g.g}: ${g.items.join(", ")}`).join(". ") }, body);
 }

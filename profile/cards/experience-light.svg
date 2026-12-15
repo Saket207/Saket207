@@ -11,7 +11,14 @@ text{font-family:JBM,ui-monospace,SFMono-Regular,Menlo,monospace;fill:#1E0B0C}
 .dr{animation:dr 12s cubic-bezier(.3,1.5,.5,1) infinite both}
 @keyframes dr{0%{transform:translateY(-70px);opacity:0}5%,88%{transform:none;opacity:1}94%,100%{transform:translateY(-70px);opacity:0}}
 .blink{animation:blink 1s steps(1) infinite} @keyframes blink{50%{opacity:0}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}.br{animation:br 12s ease-out infinite both}@keyframes br{0%,2%{stroke-dashoffset:1}14%,88%{stroke-dashoffset:0}94%,100%{stroke-dashoffset:1}}</style>
+.dn{animation:dn 12s cubic-bezier(.2,1.3,.4,1) infinite both}
+@keyframes dn{0%{opacity:0;transform:translateY(-26px)}5%,88%{opacity:1;transform:none}94%,100%{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}.br{animation:br 12s ease-out infinite both}@keyframes br{0%,2%{stroke-dashoffset:1}14%,88%{stroke-dashoffset:0}94%,100%{stroke-dashoffset:1}}.hx{opacity:0;animation:hx 5.4s ease-in-out infinite both}
+@keyframes hx{0%{opacity:0}4%,29.3%{opacity:1}33.3%,100%{opacity:0}}
+.hxn{animation:hxn 5.4s ease-in-out infinite both}
+@keyframes hxn{0%{transform:none}4%,29.3%{transform:translateX(8px)}33.3%,100%{transform:none}}
+.hxu{animation:hxu 5.4s cubic-bezier(.3,1.4,.5,1) infinite both}
+@keyframes hxu{0%{transform:none}5%,28.3%{transform:translateY(-7px)}33.3%,100%{transform:none}}</style>
 <rect x="1" y="1" width="1278" height="258" rx="18" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="2"/>
 <rect x="36" y="34" width="12" height="12" rx="2" fill="#E1141A"/>
 <text x="58" y="45" font-size="17" class="b">experience</text>
@@ -20,5 +27,5 @@ text{font-family:JBM,ui-monospace,SFMono-Regular,Menlo,monospace;fill:#1E0B0C}
 <rect x="40" y="72" width="14" height="14" rx="3" fill="#E1141A"/>
 <text x="66" y="85" font-size="20" class="b">SEO Growth Optimizer Intern</text>
 <text x="1240" y="85" font-size="14" class="sub" text-anchor="end">Sep 2026 – Oct 2026</text>
-<text x="66" y="109" font-size="15"><tspan class="hi b">@ Zelosify</tspan><tspan class="sub">  ·  Remote</tspan></text></g><g class="fi" style="animation-delay:450ms"><text x="66" y="144" font-size="15" class="sub">+</text><text x="88" y="144" font-size="15">Optimised 10+ high-intent blogs with metadata, semantic headings and keyword targeting for SaaS procurement niches.</text></g><g class="fi" style="animation-delay:670ms"><text x="66" y="178" font-size="15" class="sub">+</text><text x="88" y="178" font-size="15">Ran directory-submission campaigns and automailer drip workflows for scalable outbound lead generation.</text></g><g class="fi" style="animation-delay:890ms"><text x="66" y="212" font-size="15" class="sub">+</text><text x="88" y="212" font-size="15">Grew organic brand presence on LinkedIn, X and Reddit with platform-native content and community engagement.</text></g>
+<text x="66" y="109" font-size="15"><tspan class="hi b">@ Zelosify</tspan><tspan class="sub">  ·  Remote</tspan></text></g><g class="dn" style="animation-delay:450ms"><g class="hx" style="animation-delay:2.2s"><rect x="58" y="122" width="1190" height="34" rx="8" fill="#f9dfd8"/><rect x="58" y="122" width="4" height="34" rx="2" fill="#E1141A"/></g><g class="hxn" style="animation-delay:2.2s"><text x="70" y="144" font-size="15" fill="#E1141A" style="fill:#E1141A">+</text><text x="88" y="144" font-size="15">Optimised 10+ high-intent blogs with metadata, semantic headings and keyword targeting for SaaS procurement niches.</text></g></g><g class="dn" style="animation-delay:670ms"><g class="hx" style="animation-delay:4s"><rect x="58" y="156" width="1190" height="34" rx="8" fill="#f9dfd8"/><rect x="58" y="156" width="4" height="34" rx="2" fill="#E1141A"/></g><g class="hxn" style="animation-delay:4s"><text x="70" y="178" font-size="15" fill="#E1141A" style="fill:#E1141A">+</text><text x="88" y="178" font-size="15">Ran directory-submission campaigns and automailer drip workflows for scalable outbound lead generation.</text></g></g><g class="dn" style="animation-delay:890ms"><g class="hx" style="animation-delay:5.8s"><rect x="58" y="190" width="1190" height="34" rx="8" fill="#f9dfd8"/><rect x="58" y="190" width="4" height="34" rx="2" fill="#E1141A"/></g><g class="hxn" style="animation-delay:5.8s"><text x="70" y="212" font-size="15" fill="#E1141A" style="fill:#E1141A">+</text><text x="88" y="212" font-size="15">Grew organic brand presence on LinkedIn, X and Reddit with platform-native content and community engagement.</text></g></g>
 </svg>

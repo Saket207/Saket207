@@ -432,5 +432,22 @@
     "Batchfile",
     "PowerShell",
     "Shell"
-  ]
+  ],
+  "site": "https://madebysaket.xyz",
+  "cardLinks": {
+    "header": "https://madebysaket.xyz/#home",
+    "whoami": "https://madebysaket.xyz/#about",
+    "about": "https://madebysaket.xyz/#about",
+    "experience": "https://madebysaket.xyz/achievements#zelosify",
+    "education": "https://madebysaket.xyz/#about",
+    "community": "https://madebysaket.xyz/achievements#clubs",
+    "skills": "https://madebysaket.xyz/#about",
+    "stack": "https://madebysaket.xyz/#about",
+    "stats": "https://github.com/Saket207?tab=repositories",
+    "languages": "https://github.com/Saket207?tab=repositories",
+    "streak": "https://github.com/Saket207",
+    "releases": "https://madebysaket.xyz/achievements",
+    "projects-head": "https://madebysaket.xyz/#projects",
+    "footer": "https://madebysaket.xyz/#contact"
+  }
 }

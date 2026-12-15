@@ -11,21 +11,41 @@ text{font-family:JBM,ui-monospace,SFMono-Regular,Menlo,monospace;fill:#1E0B0C}
 .dr{animation:dr 12s cubic-bezier(.3,1.5,.5,1) infinite both}
 @keyframes dr{0%{transform:translateY(-70px);opacity:0}5%,88%{transform:none;opacity:1}94%,100%{transform:translateY(-70px);opacity:0}}
 .blink{animation:blink 1s steps(1) infinite} @keyframes blink{50%{opacity:0}}
+.dn{animation:dn 12s cubic-bezier(.2,1.3,.4,1) infinite both}
+@keyframes dn{0%{opacity:0;transform:translateY(-26px)}5%,88%{opacity:1;transform:none}94%,100%{opacity:0;transform:translateY(10px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}.br{animation:br 12s ease-out infinite both}@keyframes br{0%,2%{stroke-dashoffset:1}14%,88%{stroke-dashoffset:0}94%,100%{stroke-dashoffset:1}}
-.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2s ease-out infinite}@keyframes pulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.4);opacity:0}}</style>
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2s ease-out infinite}@keyframes pulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.4);opacity:0}}
+.ride{opacity:0;animation:ride 3.2s cubic-bezier(.5,0,.5,1) 1.6s infinite}@keyframes ride{0%{opacity:0;transform:translateY(0)}10%{opacity:1}90%{opacity:1}100%{opacity:0;transform:translateY(184px)}}
+.hv{opacity:0;animation:hv 8s ease-in-out infinite both}
+@keyframes hv{0%{opacity:0}2.4%,17.6%{opacity:1}20%,100%{opacity:0}}
+.hvn{animation:hvn 8s ease-in-out infinite both}
+@keyframes hvn{0%{transform:none}2.4%,17.6%{transform:translateX(8px)}20%,100%{transform:none}}
+.hvu{animation:hvu 8s cubic-bezier(.3,1.4,.5,1) infinite both}
+@keyframes hvu{0%{transform:none}3%,17%{transform:translateY(-7px)}20%,100%{transform:none}}</style>
 <rect x="1" y="1" width="1278" height="334" rx="18" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="2"/>
 <rect x="36" y="34" width="12" height="12" rx="2" fill="#E1141A"/>
 <text x="58" y="45" font-size="17" class="b">about</text>
 <text x="123.5" y="45" font-size="14" class="sub">git log --graph --oneline</text>
-<line class="br" x1="62" y1="86" x2="62" y2="270" stroke="#F08A80" stroke-width="3" pathLength="1" stroke-dasharray="1"/><g class="fi" style="animation-delay:200ms"><rect class="pulse" x="54" y="78" width="16" height="16" rx="4" fill="none" stroke="#E1141A" stroke-width="2"/><rect x="54" y="78" width="16" height="16" rx="4" fill="#FBF3EC" stroke="#1E0B0C" stroke-width="3"/>
-<text x="92" y="92" font-size="16"><tspan class="sub">45d1ddd</tspan>  <tspan class="hi b">(HEAD -&gt; main) </tspan>shipping madebysaket.xyz, a comic-book portfolio with a 3D city</text>
-<text x="1240" y="92" font-size="14" class="sub" text-anchor="end">this week</text></g><g class="fi" style="animation-delay:460ms"><rect x="55" y="125" width="14" height="14" rx="3" fill="#E1141A"/>
-<text x="92" y="138" font-size="16"><tspan class="sub">2b1f63a</tspan>  sponsorship lead at AWS Cloud Club, DSCE</text>
-<text x="1240" y="138" font-size="14" class="sub" text-anchor="end">ongoing</text></g><g class="fi" style="animation-delay:720ms"><rect x="55" y="171" width="14" height="14" rx="3" fill="#E1141A"/>
-<text x="92" y="184" font-size="16"><tspan class="sub">ffee36b</tspan>  SEO growth intern at Zelosify: 10+ SaaS blogs optimised</text>
-<text x="1240" y="184" font-size="14" class="sub" text-anchor="end">Oct 2026</text></g><g class="fi" style="animation-delay:980ms"><rect x="55" y="217" width="14" height="14" rx="3" fill="#E1141A"/>
-<text x="92" y="230" font-size="16"><tspan class="sub">e515cb2</tspan>  patent published: LogicLab Pro, Indian Patent Office</text>
-<text x="1240" y="230" font-size="14" class="sub" text-anchor="end">Apr 2026</text></g><g class="fi" style="animation-delay:1240ms"><rect x="55" y="263" width="14" height="14" rx="3" fill="#E1141A"/>
-<text x="92" y="276" font-size="16"><tspan class="sub">9542298</tspan>  init: B.E. CSE (Internet &amp; Cyber Security) at DSCE, CGPA 9.45</text>
+<line class="br" x1="62" y1="86" x2="62" y2="270" stroke="#F08A80" stroke-width="3" pathLength="1" stroke-dasharray="1"/>
+<circle class="ride" cx="62" cy="86" r="5" fill="#9A0B10"/><g class="dn" style="animation-delay:200ms">
+<g class="hv" style="animation-delay:2.2s"><rect x="80" y="65" width="1176" height="38" rx="8" fill="#f9dfd8"/><rect x="80" y="65" width="4" height="38" rx="2" fill="#E1141A"/></g>
+<rect class="pulse" x="54" y="78" width="16" height="16" rx="4" fill="none" stroke="#E1141A" stroke-width="2"/><rect x="54" y="78" width="16" height="16" rx="4" fill="#FBF3EC" stroke="#1E0B0C" stroke-width="3"/>
+<g class="hvn" style="animation-delay:2.2s"><text x="92" y="92" font-size="16"><tspan class="sub">45d1ddd</tspan>  <tspan class="hi b">(HEAD -&gt; main) </tspan>shipping madebysaket.xyz, a comic-book portfolio with a 3D city</text></g>
+<text x="1240" y="92" font-size="14" class="sub" text-anchor="end">this week</text></g><g class="dn" style="animation-delay:460ms">
+<g class="hv" style="animation-delay:3.8s"><rect x="80" y="111" width="1176" height="38" rx="8" fill="#f9dfd8"/><rect x="80" y="111" width="4" height="38" rx="2" fill="#E1141A"/></g>
+<rect x="55" y="125" width="14" height="14" rx="3" fill="#E1141A"/>
+<g class="hvn" style="animation-delay:3.8s"><text x="92" y="138" font-size="16"><tspan class="sub">2b1f63a</tspan>  sponsorship lead at AWS Cloud Club, DSCE</text></g>
+<text x="1240" y="138" font-size="14" class="sub" text-anchor="end">ongoing</text></g><g class="dn" style="animation-delay:720ms">
+<g class="hv" style="animation-delay:5.4s"><rect x="80" y="157" width="1176" height="38" rx="8" fill="#f9dfd8"/><rect x="80" y="157" width="4" height="38" rx="2" fill="#E1141A"/></g>
+<rect x="55" y="171" width="14" height="14" rx="3" fill="#E1141A"/>
+<g class="hvn" style="animation-delay:5.4s"><text x="92" y="184" font-size="16"><tspan class="sub">ffee36b</tspan>  SEO growth intern at Zelosify: 10+ SaaS blogs optimised</text></g>
+<text x="1240" y="184" font-size="14" class="sub" text-anchor="end">Oct 2026</text></g><g class="dn" style="animation-delay:980ms">
+<g class="hv" style="animation-delay:7s"><rect x="80" y="203" width="1176" height="38" rx="8" fill="#f9dfd8"/><rect x="80" y="203" width="4" height="38" rx="2" fill="#E1141A"/></g>
+<rect x="55" y="217" width="14" height="14" rx="3" fill="#E1141A"/>
+<g class="hvn" style="animation-delay:7s"><text x="92" y="230" font-size="16"><tspan class="sub">e515cb2</tspan>  patent published: LogicLab Pro, Indian Patent Office</text></g>
+<text x="1240" y="230" font-size="14" class="sub" text-anchor="end">Apr 2026</text></g><g class="dn" style="animation-delay:1240ms">
+<g class="hv" style="animation-delay:8.6s"><rect x="80" y="249" width="1176" height="38" rx="8" fill="#f9dfd8"/><rect x="80" y="249" width="4" height="38" rx="2" fill="#E1141A"/></g>
+<rect x="55" y="263" width="14" height="14" rx="3" fill="#E1141A"/>
+<g class="hvn" style="animation-delay:8.6s"><text x="92" y="276" font-size="16"><tspan class="sub">9542298</tspan>  init: B.E. CSE (Internet &amp; Cyber Security) at DSCE, CGPA 9.45</text></g>
 <text x="1240" y="276" font-size="14" class="sub" text-anchor="end">2024</text></g>
 </svg>

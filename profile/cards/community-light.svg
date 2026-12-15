@@ -11,25 +11,35 @@ text{font-family:JBM,ui-monospace,SFMono-Regular,Menlo,monospace;fill:#1E0B0C}
 .dr{animation:dr 12s cubic-bezier(.3,1.5,.5,1) infinite both}
 @keyframes dr{0%{transform:translateY(-70px);opacity:0}5%,88%{transform:none;opacity:1}94%,100%{transform:translateY(-70px);opacity:0}}
 .blink{animation:blink 1s steps(1) infinite} @keyframes blink{50%{opacity:0}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+.dn{animation:dn 12s cubic-bezier(.2,1.3,.4,1) infinite both}
+@keyframes dn{0%{opacity:0;transform:translateY(-26px)}5%,88%{opacity:1;transform:none}94%,100%{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}.hc{opacity:0;animation:hc 5.4s ease-in-out infinite both}
+@keyframes hc{0%{opacity:0}4%,29.3%{opacity:1}33.3%,100%{opacity:0}}
+.hcn{animation:hcn 5.4s ease-in-out infinite both}
+@keyframes hcn{0%{transform:none}4%,29.3%{transform:translateX(8px)}33.3%,100%{transform:none}}
+.hcu{animation:hcu 5.4s cubic-bezier(.3,1.4,.5,1) infinite both}
+@keyframes hcu{0%{transform:none}5%,28.3%{transform:translateY(-7px)}33.3%,100%{transform:none}}</style>
 <rect x="1" y="1" width="628" height="418" rx="18" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="2"/>
 <rect x="36" y="34" width="12" height="12" rx="2" fill="#E1141A"/>
 <text x="58" y="45" font-size="17" class="b">community</text>
 <text x="164.7" y="45" font-size="14" class="sub">ls ~/clubs</text>
-<g class="fi" style="animation-delay:150ms">
+<g class="dn" style="animation-delay:150ms"><g class="hcu" style="animation-delay:2.2s">
 <rect x="40" y="74" width="550" height="88" rx="12" fill="#f4e7e2" stroke="#EAD3CC" stroke-width="2"/>
+<rect class="hc" style="animation-delay:2.2s" x="40" y="74" width="550" height="88" rx="12" fill="#fae3dc" stroke="#E1141A" stroke-width="2.5"/>
 <rect x="56" y="88" width="12" height="12" rx="3" fill="#E1141A"/>
 <text x="78" y="99" font-size="15" class="b">AWS Cloud Club, DSCE</text>
 <text x="574" y="99" font-size="12" class="hi b" text-anchor="end">Sponsorship Lead</text>
-<text x="78" y="122" font-size="12.5" class="sub">Sponsorship outreach for AWS workshops, hackathons and campus</text><text x="78" y="140" font-size="12.5" class="sub">events.</text></g><g class="fi" style="animation-delay:410ms">
+<text x="78" y="122" font-size="12.5" class="sub">Sponsorship outreach for AWS workshops, hackathons and campus</text><text x="78" y="140" font-size="12.5" class="sub">events.</text></g></g><g class="dn" style="animation-delay:410ms"><g class="hcu" style="animation-delay:4s">
 <rect x="40" y="178" width="550" height="88" rx="12" fill="#f4e7e2" stroke="#EAD3CC" stroke-width="2"/>
+<rect class="hc" style="animation-delay:4s" x="40" y="178" width="550" height="88" rx="12" fill="#fae3dc" stroke="#E1141A" stroke-width="2.5"/>
 <rect x="56" y="192" width="12" height="12" rx="3" fill="#E1141A"/>
 <text x="78" y="203" font-size="15" class="b">Numerano, Maths Dept. Club</text>
 <text x="574" y="203" font-size="12" class="hi b" text-anchor="end">Organising Member</text>
-<text x="78" y="226" font-size="12.5" class="sub">Runs technical events; built Quest for TeamID for</text><text x="78" y="244" font-size="12.5" class="sub">PhestoMatrix.</text></g><g class="fi" style="animation-delay:670ms">
+<text x="78" y="226" font-size="12.5" class="sub">Runs technical events; built Quest for TeamID for</text><text x="78" y="244" font-size="12.5" class="sub">PhestoMatrix.</text></g></g><g class="dn" style="animation-delay:670ms"><g class="hcu" style="animation-delay:5.8s">
 <rect x="40" y="282" width="550" height="88" rx="12" fill="#f4e7e2" stroke="#EAD3CC" stroke-width="2"/>
+<rect class="hc" style="animation-delay:5.8s" x="40" y="282" width="550" height="88" rx="12" fill="#fae3dc" stroke="#E1141A" stroke-width="2.5"/>
 <rect x="56" y="296" width="12" height="12" rx="3" fill="#E1141A"/>
 <text x="78" y="307" font-size="15" class="b">Biobridge, Biotech Club</text>
 <text x="574" y="307" font-size="12" class="hi b" text-anchor="end">Technical Member</text>
-<text x="78" y="330" font-size="12.5" class="sub">Bridges technology and biotechnology with web tools.</text></g>
+<text x="78" y="330" font-size="12.5" class="sub">Bridges technology and biotechnology with web tools.</text></g></g>
 </svg>
