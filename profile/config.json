@@ -256,6 +256,24 @@
     }
   ],
   "featured": 6,
+  "live": [
+    {
+      "label": "Try it live",
+      "sites": [
+        { "name": "HemaTrust", "url": "https://hematrust.vercel.app" },
+        { "name": "Nirnaya.ai", "url": "https://nirnaya-hr.vercel.app" },
+        { "name": "Arthsetu", "url": "https://arthsetu-seven.vercel.app" },
+        { "name": "URONEXA", "url": "https://uronexa.vercel.app" }
+      ]
+    },
+    {
+      "label": "Take the tour",
+      "sites": [
+        { "name": "Prapti-AI", "url": "https://prapti-campus.vercel.app" },
+        { "name": "InsureChain", "url": "https://insurechain-app.vercel.app" }
+      ]
+    }
+  ],
   "links": [
     {
       "label": "Portfolio",
