@@ -37,6 +37,10 @@ if (auto.sort === "updated" && !data.sample) {
   const ts = (p) => Date.parse(data.repos?.[p.repo]?.pushedAt || Object.entries(data.repos || {}).find(([k]) => lc(k) === lc(p.repo))?.[1]?.pushedAt || 0) || 0;
   cfg.projects.sort((a, b) => ts(b) - ts(a));
 }
+// Repos listed in config.pinned always come first, in that order. The rest keep the order above.
+const pinned = (cfg.pinned || []).map(lc);
+const rank = (p) => { const i = pinned.indexOf(lc(p.repo)); return i < 0 ? pinned.length : i; };
+cfg.projects.sort((a, b) => rank(a) - rank(b));
 for (const f of cfg.facts || []) if (f.v === "auto:projects") f.v = String(cfg.projects.length);
 if (added.length) console.log("auto-added projects: " + added.map((p) => p.repo).join(", "));
 
