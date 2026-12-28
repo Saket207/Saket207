@@ -176,15 +176,15 @@
     },
     {
       "name": "HemaTrust",
-      "repo": "Saket207/HemaTrustTest1",
-      "desc": "Catches mislabelled blood samples by comparing a report with the patient's own history.",
+      "repo": "Saket207/HemaTrust",
+      "desc": "Notices when the blood in a tube doesn't belong to the patient on the label. Research prototype, tested on simulated patients.",
       "lang": "Python",
       "tags": [
         "FastAPI",
-        "pandas",
-        "scikit-learn"
+        "React",
+        "Solidity"
       ],
-      "hl": "patient-history fingerprint · flags impossible jumps"
+      "hl": "live demo · checks each report against the patient's history"
     },
     {
       "name": "Quest for TeamID",
@@ -509,7 +509,8 @@
       "smart-contract-storage",
       "Soroban-String-Storage",
       "DDCOLogicgate",
-      "notebook2"
+      "notebook2",
+      "HemaTrustTest1"
     ],
     "_help": "Any new public repo with a description gets a card automatically. Add a repo name here to hide it."
   },
