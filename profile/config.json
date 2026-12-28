@@ -11,7 +11,7 @@
   "about": [
     {
       "msg": "shipping madebysaket.xyz, a comic-book portfolio with a 3D city",
-      "when": "this week"
+      "when": "Dec 2026"
     },
     {
       "msg": "sponsorship lead at AWS Cloud Club, DSCE",
@@ -105,7 +105,7 @@
     {
       "name": "LogicLab Pro",
       "repo": "Saket207/LogicLab-Pro-",
-      "desc": "A patented logic-gate simulator with a teacher dashboard and auto-graded challenges.",
+      "desc": "A patent-published logic-gate simulator with a teacher dashboard and auto-graded challenges.",
       "lang": "JavaScript",
       "tags": [
         "React",
@@ -156,9 +156,9 @@
       "desc": "Verifies certificates by their SHA-256 fingerprint on Sepolia, so forgeries fail instantly.",
       "lang": "Solidity",
       "tags": [
-        "Hardhat",
         "Ethers.js",
-        "React"
+        "SHA-256",
+        "MetaMask"
       ],
       "hl": "SHA-256 fingerprints · on-chain verification on Sepolia"
     },
@@ -176,14 +176,15 @@
     },
     {
       "name": "HemaTrust",
-      "repo": "Saket207/HemaTrustTest1",
-      "desc": "Catches mislabelled blood samples by comparing a report with the patient's own history.",
+      "repo": "Saket207/HemaTrust",
+      "desc": "Notices when the blood in a tube doesn't belong to the patient on the label. Research prototype, tested on simulated patients.",
       "lang": "Python",
       "tags": [
         "FastAPI",
-        "Streamlit"
+        "React",
+        "Solidity"
       ],
-      "hl": "patient-history fingerprint · flags impossible jumps"
+      "hl": "live demo · checks each report against the patient's history"
     },
     {
       "name": "Quest for TeamID",
@@ -206,9 +207,55 @@
         "AgriTech"
       ],
       "hl": "farmer listings · direct orders · prequel to InsureChain"
+    },
+    {
+      "name": "Arthsetu",
+      "repo": "Saket207/arthsetu",
+      "desc": "Free tool that shows how much you overpay for LLM APIs and how to cut it: cheaper models, caching, batching and routing.",
+      "lang": "TypeScript",
+      "tags": [
+        "Next.js",
+        "Supabase"
+      ],
+      "hl": "live at arthsetu-seven.vercel.app"
+    },
+    {
+      "name": "Company Search",
+      "repo": "Saket207/company-search",
+      "desc": "Finds a company by misspelt name, old name or company number, with state and status filters. Built for phones.",
+      "lang": "JavaScript",
+      "tags": [
+        "Search",
+        "No framework"
+      ],
+      "hl": "internship assignment · live demo"
+    },
+    {
+      "name": "Sentix",
+      "repo": "Saket207/sentix",
+      "desc": "Tracks how retail investors in Hong Kong and Korea feel about stocks, with a next-session price forecast and a visual report.",
+      "lang": "Python",
+      "tags": [
+        "NLP",
+        "Apify",
+        "Exa"
+      ],
+      "hl": "internship assignment · live report"
+    },
+    {
+      "name": "Orbit Social",
+      "repo": "Saket207/orbit-social",
+      "desc": "A social post app with signup, a shared feed, likes and comments.",
+      "lang": "JavaScript",
+      "tags": [
+        "React",
+        "Express",
+        "MongoDB"
+      ],
+      "hl": "internship assignment · live demo"
     }
   ],
-  "featured": 4,
+  "featured": 6,
   "links": [
     {
       "label": "Portfolio",
@@ -462,8 +509,17 @@
       "smart-contract-storage",
       "Soroban-String-Storage",
       "DDCOLogicgate",
-      "notebook2"
+      "notebook2",
+      "HemaTrustTest1"
     ],
     "_help": "Any new public repo with a description gets a card automatically. Add a repo name here to hide it."
-  }
+  },
+  "pinned": [
+    "Saket207/NeuroSense",
+    "Saket207/nirnaya-ai",
+    "Saket207/InsureChain",
+    "Saket207/UronexaFinal",
+    "Saket207/prapti-ai",
+    "Saket207/arthsetu"
+  ]
 }
